@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocket Quarry</title>
+<title>Sky Quarry</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; touch-action: none; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0e26; }
+  #game {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; display: block; touch-action: none; cursor: crosshair;
+  }
 </style>
 </head>
 <body>
-<canvas id="game" aria-label="Pocket Quarry: dig through the block ground, place blocks and bring up six gems"></canvas>
+<canvas id="game" width="1280" height="720" aria-label="Sky Quarry: mine sunshards from four floating islands, build with blocks, double jump the gaps and open the portals"></canvas>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>

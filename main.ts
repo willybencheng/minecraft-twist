@@ -1,13 +1,13 @@
-// A working make-minecraft-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Pocket Quarry, a
-// plain 2D canvas block sandbox: dig down through the ground, place blocks and bring up six gems, with
-// one plain twist (sand falls when nothing holds it up), a title screen, a gem count and a clock, lava
-// to lose in and a restart, flat colours and no sound. Build your own voxel sandbox with a twist (2D or
-// 3D, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// The make-minecraft-01 entry (Node 22, standard library only): the game is this directory's game/
+// folder, plain static files a desktop browser loads offline (game/index.html and its ES modules, no
+// library and no network request), and the program hands it in. It copies game/ and screenshots/
+// from beside this file to /output and writes /output/dossier.json, the summary the judge reads,
+// with the vendored make.fun library.
+//
+// The game is Sky Quarry: a 2D voxel sandbox on four floating islands in a dusk sky. Mine the
+// sunshards an island hides before its countdown runs out, then step through its portal to the next
+// island. What you mine falls into the void, loose soil goes with it, and a double jump is the only
+// way across the gaps. The run ends when the last portal is taken, or when the sky does.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
