@@ -205,7 +205,7 @@ export function drawHud(g, game) {
   drawMessage(g, game);
 }
 
-function card(g, lines, tone = 'rgba(7, 10, 28, 0.72)') {
+function card(g, lines, tone = 'rgba(7, 10, 28, 0.78)') {
   g.fillStyle = tone;
   g.fillRect(0, 0, VIEW.width, VIEW.height);
   g.textAlign = 'center';
@@ -301,8 +301,8 @@ export function drawWon(g, game, best) {
   card(g, [
     { text: 'ARCHIPELAGO CLEARED', font: `800 66px ${FONT}`, y: 236, glow: 'rgba(120, 255, 226, 0.8)', blur: 38 },
     { text: 'Every portal stepped through, every shard in the sky pocketed.', font: `500 20px ${FONT}`, y: 286, color: 'rgba(214, 238, 255, 0.9)' },
-    { text: run.score.toLocaleString('en-US'), font: `800 76px ${FONT}`, y: 386, color: '#ffe6a8' },
-    { text: 'FINAL SCORE', font: `700 13px ${FONT}`, y: 412, color: 'rgba(255, 226, 170, 0.8)' },
+    { text: run.score.toLocaleString('en-US'), font: `800 74px ${FONT}`, y: 386, color: '#ffe6a8' },
+    { text: 'FINAL SCORE', font: `700 13px ${FONT}`, y: 420, color: 'rgba(255, 226, 170, 0.8)' },
     { text: `${run.shards ?? 0} sunshards mined   ·   ${formatTime(run.elapsed)} in the sky`, font: `500 18px ${FONT}`, y: 454, color: 'rgba(205, 228, 248, 0.9)' },
     { text: bestLine(best), font: `600 15px ${FONT}`, y: 486, color: 'rgba(150, 198, 236, 0.9)' },
     { text: 'PRESS SPACE TO FLY THE ISLANDS AGAIN', font: `700 22px ${FONT}`, y: 556, color: '#ffffff' },
@@ -318,6 +318,6 @@ export function drawLost(g, game, best) {
     { text: `${run.shards ?? 0} sunshards   ·   isle ${run.island + 1} of ${ISLANDS.length}   ·   ${formatTime(run.elapsed)} aloft`, font: `500 18px ${FONT}`, y: 434, color: 'rgba(205, 228, 248, 0.9)' },
     { text: bestLine(best), font: `600 15px ${FONT}`, y: 468, color: 'rgba(150, 198, 236, 0.9)' },
     { text: 'PRESS SPACE TO TRY AGAIN', font: `700 22px ${FONT}`, y: 548, color: '#ffffff' },
-  ], 'rgba(7, 10, 28, 0.7)');
+  ], 'rgba(7, 10, 28, 0.82)');
 }
 

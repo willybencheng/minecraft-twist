@@ -4,10 +4,6 @@
 import { PLAYER, STEP, TILE, VIEW } from './config.js';
 import { MODE_LOST, MODE_PLAY, MODE_TITLE, MODE_WON } from './game.js';
 
-function centreOf(cell) {
-  return { x: (cell.x + 0.5) * TILE, y: (cell.y + 0.5) * TILE };
-}
-
 /** Screen point of a tile, for the mouse aim ring. */
 function screenOf(game, cell) {
   return { x: (cell.x + 0.5) * TILE - game.camera.x, y: (cell.y + 0.5) * TILE - game.camera.y };
@@ -49,19 +45,25 @@ function spawnScene(game) {
   return { best: 0, mouse: { x: VIEW.width * 0.62, y: VIEW.height * 0.58 } };
 }
 
-/** Gem scene: the climber has sunk a shaft onto a shard and is pulling it out of the stone. */
+/** Gem scene: one shard pocketed, the next laid bare at the bottom of the climber's shaft. */
 function gemScene(game) {
   game.reset();
   game.run.mode = MODE_PLAY;
   const isle = game.world.state.isles[0];
   const shards = game.world.state.gems.filter((s) => s.island === 0).sort((a, b) => a.y - b.y);
   const shard = shards[0];
+  // One shard is already in the pouch: the counter reads 1 of 3 for real.
+  const first = shards[1];
+  game.player.body.x = first.x + 0.5 - PLAYER.width / 2;
+  game.player.body.y = first.y + 0.5 - PLAYER.height / 2;
+  game.digAt(first.x, first.y);
+  // The next one is laid bare at the bottom of a shaft the climber is working into.
   const surface = isle.surface[shard.x - isle.left];
   for (let y = surface; y < shard.y; y += 1) game.world.dig(shard.x, y);
+  game.world.dig(shard.x - 1, surface);
   standAt(game, isle, shard.x - 2);
   game.player.body.facing = 1;
-  game.digAt(shard.x, shard.y);
-  letFall(game, 0.26);
+  letFall(game, 0.24);
   game.run.message = 'Sunshard 1 of 3';
   game.run.messageTimer = 3.4;
   game.run.timeLeft = isle.def.time - 22;

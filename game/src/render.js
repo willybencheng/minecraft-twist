@@ -231,12 +231,12 @@ export function createRenderer(canvas, seed = 7) {
         g.beginPath();
         g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
         g.clip();
-        for (let i = 0; i < 4; i += 1) {
-          g.strokeStyle = `rgba(230, 255, 255, ${0.5 - i * 0.1})`;
-          g.lineWidth = 3;
+        for (let i = 0; i < 3; i += 1) {
+          g.strokeStyle = `rgba(230, 255, 255, ${0.34 - i * 0.08})`;
+          g.lineWidth = 2.5;
           g.beginPath();
-          const start = time * (1.2 + i * 0.4) + i * 1.7;
-          g.arc(cx, cy, rx * (0.25 + i * 0.16), start, start + 2.4);
+          const start = time * (0.9 + i * 0.35) + i * 2.1;
+          g.arc(cx, cy, rx * (0.3 + i * 0.2), start, start + 1.9);
           g.stroke();
         }
         g.restore();
@@ -271,13 +271,17 @@ export function createRenderer(canvas, seed = 7) {
         g.stroke();
         g.setLineDash([]);
         if (here) {
-          g.fillStyle = 'rgba(170, 220, 255, 0.5)';
-          g.font = '600 10px system-ui, sans-serif';
+          g.fillStyle = 'rgba(196, 232, 255, 0.88)';
+          g.font = '700 12px system-ui, sans-serif';
           g.textAlign = 'center';
-          g.fillText(`${run.quota - run.gems} SHARDS`, cx, cy + 4);
+          g.fillText(`${run.quota - run.gems} SHARDS`, cx, cy + 5);
+          g.font = '600 9px system-ui, sans-serif';
+          g.fillStyle = 'rgba(150, 196, 236, 0.7)';
+          g.fillText('SEALED', cx, cy - 16);
         }
       }
     }
+    g.textAlign = 'left';
   }
 
   function drawDebris(game) {
